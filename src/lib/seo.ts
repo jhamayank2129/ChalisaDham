@@ -6,7 +6,7 @@ export const absoluteUrl = (path: string) => new URL(path, siteUrl + '/').toStri
 export const chalisaHeading = (item: Chalisa) => item.name + ' Lyrics in Hindi';
 
 export function socialMetadata(title: string, description: string, path: string, imageSlug = 'hanuman'): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const image = { url: absoluteUrl('/images/' + imageSlug + '.webp'), width: 960, height: 1200, alt: imageSlug + ' - DevPaath devotional artwork' };
+  const image = { url: absoluteUrl('/images/' + imageSlug + '.webp'), width: imageSlug === 'devotional-parchment' ? 1536 : 960, height: imageSlug === 'devotional-parchment' ? 1024 : 1200, alt: imageSlug === 'devotional-parchment' ? 'DevPaath lotus and peacock devotional background' : imageSlug + ' - DevPaath devotional artwork' };
   return {
     openGraph: { type: 'website', locale: 'hi_IN', siteName: 'DevPaath', title, description, url: absoluteUrl(path), images: [image] },
     twitter: { card: 'summary', title, description, images: [{ url: image.url, alt: image.alt }] }
@@ -20,7 +20,7 @@ export function homeStructuredData() {
     '@graph': [
       { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: 'DevPaath', alternateName: 'Dev Paath', url: absoluteUrl('/'), inLanguage: 'hi-Latn' },
       { '@type': 'CollectionPage', '@id': absoluteUrl('/#webpage'), url: absoluteUrl('/'), name: homeContent.heading, description: homeContent.description,
-        inLanguage: 'hi-Latn', isPartOf: { '@id': absoluteUrl('/#website') }, mainEntity: { '@id': absoluteUrl('/#chalisa-collection') } },
+        inLanguage: 'hi-Latn', isPartOf: { '@id': absoluteUrl('/#website') }, hasPart: { '@id': absoluteUrl('/aarti/#webpage') }, mainEntity: { '@id': absoluteUrl('/#chalisa-collection') } },
       { '@type': 'ItemList', '@id': absoluteUrl('/#chalisa-collection'), name: 'Chalisa Collection', numberOfItems: published.length,
         itemListElement: published.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: absoluteUrl('/chalisa/' + c.slug + '/') })) }
     ]

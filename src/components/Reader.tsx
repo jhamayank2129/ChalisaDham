@@ -5,9 +5,11 @@ import { contentName, introduction, prayerText } from '@/lib/content';
 import { BOOKMARK_KEY, readBookmarks } from './Library';
 type Layout = 'paired' | 'stacked';
 type Message = 'copied' | 'copyFailed' | 'linkCopied' | 'shareFailed' | 'added' | 'removed' | 'saveFailed' | '';
-export default function Reader({ item }: {
+export default function Reader({ item, kind = 'chalisa' }: {
     item: Chalisa;
+    kind?: 'chalisa' | 'aarti';
 }) {
+    const isAarti = kind === 'aarti';
     const [size, setSize] = useState(24), [layout, setLayout] = useState<Layout>('paired'), [saved, setSaved] = useState(false), [message, setMessage] = useState<Message>('');
     useEffect(() => {
         const sync = () => setSaved(readBookmarks().includes(item.slug));
@@ -19,7 +21,8 @@ export default function Reader({ item }: {
         }
         catch { }
         window.addEventListener('storage', sync);
-        return () => window.removeEventListener('storage', sync);
+        window.addEventListener('bookmarks-changed', sync);
+        return () => { window.removeEventListener('storage', sync); window.removeEventListener('bookmarks-changed', sync); };
     }, [item.slug]);
     const sections = item.sections;
     const verified = item.status === 'verified' && item.sections.length > 0 && item.sources.length > 0;
@@ -64,23 +67,24 @@ export default function Reader({ item }: {
             const current = readBookmarks(), next = current.includes(item.slug) ? current.filter(s => s !== item.slug) : [...current, item.slug];
             localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
             setSaved(next.includes(item.slug));
+            window.dispatchEvent(new Event('bookmarks-changed'));
             setMessage(next.includes(item.slug) ? 'added' : 'removed');
         }
         catch {
             setMessage('saveFailed');
         }
     }
-    return <section id="chalisa-paath" className={`reader reader-${layout}`}>
+    return <section id={isAarti ? "aarti-paath" : "chalisa-paath"} className={`reader reader-${isAarti ? "stacked" : layout}`}>
     <div className="reader-tools" aria-label="Padhne ke options">
       <div>
 <button aria-label="Font size ghatayein" disabled={size <= 18} onClick={() => setSize(s => s - 2)}>A−</button>
 <span>{size}px</span>
 <button aria-label="Font size badhayein" disabled={size >= 40} onClick={() => setSize(s => s + 2)}>A+</button>
 </div>
-      <div className="layout-switch" role="group" aria-label="Lines ka layout">
+      {!isAarti && <div className="layout-switch" role="group" aria-label="Lines ka layout">
         <button aria-pressed={layout === 'paired'} onClick={() => changeLayout('paired')}>Saath-saath lines</button>
 <button aria-pressed={layout === 'stacked'} onClick={() => changeLayout('stacked')}>Alag-alag lines</button>
-      </div>
+      </div>}
       <div>
 <button onClick={copy} disabled={!verified}>Copy karein</button>
 <button onClick={share}>Share karein ↗</button>
@@ -90,7 +94,7 @@ export default function Reader({ item }: {
     <p className="feedback" role="status">{feedback[message]}</p>
     <article style={{ fontSize: size }} className="verse-content" lang="hi">
       {verified ? sections.map((section, index) => {
-            const paired = layout === 'paired' && section.heading === 'चौपाई';
+            const paired = !isAarti && layout === 'paired' && section.heading === 'चौपाई';
             return <section className={section.heading === 'चौपाई' ? 'chaupai-section' : 'doha-section'} key={index}>
 <h2>{section.heading}</h2>
 <div className="verse-list">{section.verses.map((verse, verseIndex) => <p className={`verse${paired ? ' verse-paired' : ''}`} key={verseIndex}>{paired ? verse.split('\n').map((line, lineIndex) => <span className="verse-half" key={lineIndex}>{line}</span>) : verse}</p>)}</div>
@@ -98,9 +102,9 @@ export default function Reader({ item }: {
         }) : <div className="placeholder">
 <span className="placeholder-symbol" aria-hidden="true">❋</span>
 <p className="eyebrow">Dhyaan se. Shraddha se.</p>
-<h2>Verified paath jald aayega</h2>
-<p>Is page ka paath abhi taiyaar ho raha hai.</p>
-<p>Bharosemand sources se check hone ke baad sampoorn paath yahan milega.</p>
+<h2>Yeh paath abhi taiyar nahi hai</h2>
+<p>Is paath ki jaanch chal rahi hai.</p>
+<p>Tab tak collection se koi doosri Chalisa ya Aarti padh sakte hain.</p>
 </div>}
     </article>
   </section>;

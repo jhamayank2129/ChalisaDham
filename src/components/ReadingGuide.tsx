@@ -8,8 +8,6 @@ export default function ReadingGuide({ item }: { item: Chalisa }) {
     {content.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     <h3>{content.question}</h3>
     <p>{content.answer}</p>
-    <h3>Is page par paath kaise padhein?</h3>
-    <p>A+ aur A− se akshar ka size badlein. Saath-saath ya alag-alag lines chunein. Copy karein se Hindi paath copy hota hai; Save karein se isi browser ke Mera Collection mein page judta hai.</p>
-    <p className="edition-note">Paramparik paath ki vartani aur panktiyon ka bantwara alag editions mein badal sakta hai. Yahan diya gaya Hindi paath ek hi edition ke kram mein rakha gaya hai.</p>
+    <p className="edition-note">Alag pustakon aur paramparaon mein kuchh shabdon, dohrav aur panktiyon mein fark mil sakta hai.</p>
   </section>;
 }

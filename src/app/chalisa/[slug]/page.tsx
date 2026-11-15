@@ -46,13 +46,14 @@ export default async function Page({ params }: Props) {
 <p className="eyebrow">{item.name.toUpperCase()} • {categoryName(item.category)}</p>
 <h1>{chalisaHeading(item)}</h1>
 <p>{introduction(item)}</p>
-<Link className="paath-link" href="#chalisa-paath">Seedha Hindi paath padhein ↓</Link>
-<span className="status-pill">{item.status === 'pending' ? '◌ Text review in progress' : '✓ Verified text'}</span>
+<Link className="paath-link" href="#chalisa-paath">Paath padhein ↓</Link>
+<span className="status-pill">{item.status === 'pending' ? 'Paath ki jaanch chal rahi hai' : 'Poora Hindi paath'}</span>
 </header>
 <DeityArtwork item={item}/>
 </div>
 <Reader item={item}/>
 <ReadingGuide item={item} />
+<p className="aarti-chalisa-link"><Link href={'/aarti/?deity=' + item.slug.replace('-chalisa', '') + '#aartis'}>{item.name.replace(' Chalisa', '')} ki Aartiyan bhi padhein →</Link></p>
 <section className="related">
 <div className="section-heading">
 <h2>Aur Chalisa padhein</h2>

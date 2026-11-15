@@ -8,12 +8,12 @@ const require = createRequire(import.meta.url);
 const ts = require('typescript');
 const React = require('react');
 const {renderToStaticMarkup} = require('react-dom/server');
-function loadTs(path, dependencies = {}) {
+function loadTs(path, dependencies = {}, globals = {}) {
   const output = ts.transpileModule(readFileSync(path, 'utf8'), {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true}
   }).outputText;
   const exports = {};
-  runInNewContext(output, {exports, process: {env: {}}, require: name => {
+  runInNewContext(output, {...globals, exports, process: {env: {}}, require: name => {
     if (!(name in dependencies)) throw new Error(`Unexpected import: ${name}`);
     return dependencies[name];
   }});
@@ -68,4 +68,66 @@ test('catalog labels and descriptions use Roman-script Hinglish', () => {
     assert(!/[\u0900-\u097f]/u.test(content.contentName(item)));
     assert(!/[\u0900-\u097f]/u.test(content.introduction(item)));
   }
+});
+
+const aartiTexts = JSON.parse(readFileSync('src/data/aarti-texts.json', 'utf8'));
+const catalog = JSON.parse(readFileSync('src/data/aarti-catalog.json', 'utf8'));
+const {aartis} = loadTs('src/data/aartis.ts', {'./aarti-texts.json': aartiTexts});
+const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
+
+test('all Aarti editions render through the newer reader without Chalisa layout controls', () => {
+  assert.equal(aartis.length, 69);
+  for (const item of aartis) {
+    const html = renderToStaticMarkup(React.createElement(Reader, {item, kind: 'aarti'}));
+    const article = html.match(/<article\b[\s\S]*?<\/article>/)?.[0];
+    assert(article?.includes('lang="hi"'));
+    assert(!html.includes('layout-switch') && !html.includes('verse-paired'));
+    assert(html.includes('id="aarti-paath"'));
+    assert.equal((article.match(/class="verse"/g) || []).length, item.sections.reduce((n, section) => n + section.verses.length, 0));
+    for (const section of item.sections) for (const verse of section.verses) {
+      assert(article.includes(escapeHtml(verse)), item.slug + ': stanza or line break changed');
+    }
+    assert(content.prayerText(item).startsWith(item.hindi + '\n\n'));
+    assert(content.introduction(item).includes(item.name));
+    assert(!/[\u0900-\u097f]/u.test(content.introduction(item)));
+  }
+});
+
+const stored = new Map();
+const storage = {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)};
+const bookmarks = loadTs('src/lib/bookmarks.ts', {'@/data/chalisas': {chalisas}, '@/data/aarti-catalog.json': catalog}, {localStorage: storage});
+
+test('bookmark validation retains Chalisa and Aarti saves in the existing storage key', () => {
+  stored.set(bookmarks.BOOKMARK_KEY, JSON.stringify(['hanuman-chalisa', 'jay-ganesh-aarti', 'missing-route', 42, 'jay-ganesh-aarti']));
+  assert.deepEqual(Array.from(bookmarks.readBookmarks()), ['hanuman-chalisa', 'jay-ganesh-aarti']);
+  stored.set(bookmarks.BOOKMARK_KEY, '{broken json');
+  assert.equal(bookmarks.readBookmarks().length, 0);
+});
+
+test('Aarti share, copy and save handlers retain current reader behaviour', async () => {
+  const item = aartis[0], shared = [], copied = [], events = [];
+  const navigator = {share: async payload => shared.push(payload), clipboard: {writeText: async text => copied.push(text)}};
+  const {default: HandlerReader} = loadTs('src/components/Reader.tsx', {
+    react: {useState: initial => [initial, () => {}], useEffect: () => {}},
+    'react/jsx-runtime': require('react/jsx-runtime'), '@/lib/content': content, './Library': bookmarks
+  }, {navigator, location: {href: 'https://devpaath.com/aarti/' + item.slug + '/'}, localStorage: storage,
+      window: {dispatchEvent: event => events.push(event.type)}, Event: class {constructor(type) {this.type = type;}}});
+  const tree = HandlerReader({item, kind: 'aarti'});
+  const buttons = [];
+  const visit = node => {if (Array.isArray(node)) return node.forEach(visit); if (!node?.props) return; if (node.type === 'button') buttons.push(node); visit(node.props.children);};
+  visit(tree);
+  const label = node => Array.isArray(node) ? node.map(label).join('') : typeof node === 'string' ? node : '';
+  const find = text => buttons.find(button => label(button.props.children).includes(text));
+  await find('Share karein').props.onClick();
+  assert.equal(shared[0].text, content.introduction(item));
+  assert.equal(shared[0].url, 'https://devpaath.com/aarti/' + item.slug + '/');
+  await find('Copy karein').props.onClick();
+  assert.equal(copied[0], content.prayerText(item));
+  delete navigator.share;
+  await find('Share karein').props.onClick();
+  assert.equal(copied[1], 'https://devpaath.com/aarti/' + item.slug + '/');
+  stored.set(bookmarks.BOOKMARK_KEY, JSON.stringify(['hanuman-chalisa']));
+  find('Save karein').props.onClick();
+  assert.deepEqual(Array.from(bookmarks.readBookmarks()), ['hanuman-chalisa', item.slug]);
+  assert(events.includes('bookmarks-changed'));
 });

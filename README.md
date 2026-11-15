@@ -61,3 +61,17 @@ Run `npm run test:reader` to verify the reader and all 430 original verse blocks
 Original Hinglish descriptions, introductions and reader context live in `src/data/page-content.ts`. The research and references are documented in [SEO-RESEARCH.md](SEO-RESEARCH.md). Prayer text remains in `src/data/chalisa-texts.json`. Shared headings, social previews and JSON-LD are built in `src/lib/seo.ts`.
 
 After changing copy, run `npm run typecheck`, `npm run test:reader`, `npm run build`, and `npm run verify`. Verification includes the initial exported HTML for all eleven indexable pages. Metadata changes require a rebuild and deployment before search engines can see them.
+
+## Aarti collection
+
+The DevPaath version includes 69 selected Aarti editions across 46 deities and devotional subjects. Visit `/aarti/` to search Hindi or Roman titles, deity names and opening lines, filter by family or deity, and show saved Aartis. Individual editions are exported at `/aarti/<slug>/`. The sitemap contains 81 unique URLs: home, 10 Chalisas, the Aarti index and 69 Aarti readers.
+
+Full Aarti text and provenance are in `src/data/aarti-texts.json`; the text-free discovery catalogue is `src/data/aarti-catalog.json`. Keep their metadata synchronized. `scripts/aarti-editions.json` pins the reviewed stanza counts and fingerprints. See [AARTI-REVIEW.md](AARTI-REVIEW.md) for edition decisions, source limitations and deferred entries, and [AARTI-INTEGRATION.md](AARTI-INTEGRATION.md) for the DevPaath merge. Review dates and fingerprints do not establish religious expert certification.
+
+Aarti interfaces and metadata use Roman Hindi; prayer titles, opening lines and full verses remain Devanagari with `lang="hi"`. The newer shared Reader retains copy, share and font controls; only Chalisas offer paired/stacked lines. The existing `chalisadham-bookmarks` storage key accepts both collections. Each collection shows its own saved count.
+
+Run `npm run typecheck`, `npm run test:reader`, `npm run build`, and `npm run verify`. Verification retains the existing Chalisa, security and SEO checks and appends the Aarti fingerprint, export, metadata and sitemap checks. No dependency changes are required.
+
+## Editorial wording
+
+See [COPY-REVIEW.md](COPY-REVIEW.md) for the latest wording review, sources and style decisions. Keep page descriptions focused on the prayer and use plain Roman Hindi around the original Devanagari text. Font-size promotion has been removed from page copy and metadata; the reader controls remain available.

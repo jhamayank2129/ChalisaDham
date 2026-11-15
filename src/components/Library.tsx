@@ -5,16 +5,8 @@ import { useEffect, useState } from 'react';
 import { categories, chalisas, type Chalisa } from '@/data/chalisas';
 import { categoryName, contentName, symbolName } from '@/lib/content';
 import { chalisaPageContent } from '@/data/page-content';
-export const BOOKMARK_KEY = 'chalisadham-bookmarks';
-export function readBookmarks(): string[] {
-    try {
-        const v: unknown = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]');
-        return Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string' && chalisas.some(c => c.slug === s)) : [];
-    }
-    catch {
-        return [];
-    }
-}
+import { BOOKMARK_KEY, readBookmarks } from '@/lib/bookmarks';
+export { BOOKMARK_KEY, readBookmarks };
 export function Card({ item }: {
     item: Chalisa;
 }) {
@@ -35,7 +27,7 @@ export function Card({ item }: {
 <h3>{name}</h3>
 <p>{chalisaPageContent[item.slug].summary}</p>
 <div className="card-bottom">
-<span>{item.status === 'pending' ? "Paath ka review jaari hai" : "Verified paath"}</span>
+<span>{item.status === 'pending' ? "Paath ka review jaari hai" : "Poora Hindi paath"}</span>
 <span>Padhein →</span>
 </div>
 </div>
@@ -43,7 +35,7 @@ export function Card({ item }: {
 }
 export default function Library() {
     const [query, setQuery] = useState(''), [category, setCategory] = useState('सभी'), [saved, setSaved] = useState<string[]>([]), [onlySaved, setOnlySaved] = useState(false);
-    useEffect(() => { setSaved(readBookmarks()); const sync = () => setSaved(readBookmarks()); window.addEventListener('storage', sync); return () => window.removeEventListener('storage', sync); }, []);
+    useEffect(() => { setSaved(readBookmarks()); const sync = () => setSaved(readBookmarks()); window.addEventListener('storage', sync); window.addEventListener('bookmarks-changed', sync); return () => { window.removeEventListener('storage', sync); window.removeEventListener('bookmarks-changed', sync); }; }, []);
     const filtered = chalisas.filter(c => (category === 'सभी' || c.category === category) && (!onlySaved || saved.includes(c.slug)) && `${c.name} ${c.hindi} ${c.slug} ${c.category} ${categoryName(c.category)}`.toLowerCase().includes(query.trim().toLowerCase()));
     return <>
 <section id="library" className="wrap library">
@@ -61,7 +53,7 @@ export default function Library() {
 <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Apni Chalisa khojein…" aria-label="Naam se Chalisa khojein"/>
 <kbd>Search</kbd>
 </label>
-<button id="bookmarks" className={`saved-filter ${onlySaved ? 'active' : ''}`} aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)}>♡ Mera Collection ({saved.length})</button>
+<button id="bookmarks" className={`saved-filter ${onlySaved ? 'active' : ''}`} aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)}>♡ Mera Collection ({saved.filter(slug => chalisas.some(c => c.slug === slug)).length})</button>
 </div>
     <div id="categories" className="filters" aria-label="Devi-Devta ke parivaar se chunein">{categories.map(c => <button key={c} aria-pressed={category === c} className={category === c ? 'active' : ''} onClick={() => setCategory(c)}>{c === 'सभी' ? "\u2726 Sabhi Chalisa" : categoryName(c)}</button>)}</div>
     <div className="results-head">
@@ -70,15 +62,15 @@ export default function Library() {
 </div>
     <div className="card-grid">{filtered.map(c => <Card key={c.slug} item={c}/>)}</div>
     {!filtered.length && <div className="empty">
-<h3>{onlySaved ? "Aapka collection abhi khaali hai." : "Koi Chalisa nahi mili."}</h3>
-<p>Doosre naam se search karein ya sabhi Chalisa dekhein.</p>
+<h3>{onlySaved ? "Abhi koi Chalisa save nahi hai." : "Koi Chalisa nahi mili."}</h3>
+<p>Naam dobara likhkar dekhein ya sabhi Chalisa kholein.</p>
 <button className="button" onClick={() => { setQuery(''); setCategory('सभी'); setOnlySaved(false); }}>Sabhi Chalisa dekhein</button>
 </div>}
   </section>
 <section className="wrap recent" data-reveal>
-<span className="eyebrow">Collection se aur paath</span>
+<span className="eyebrow">Aur Chalisayein</span>
 <div className="section-heading">
-<h2>Collection se aur paath</h2>
+<h2>Aur Chalisayein</h2>
 <span className="muted">Sampoorn Hindi paath</span>
 </div>
 <div className="recent-links">{chalisas.slice(-3).map(c => <Link key={c.slug} href={`/chalisa/${c.slug}/`}>

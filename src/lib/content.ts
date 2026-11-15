@@ -3,7 +3,8 @@ import { chalisaPageContent } from '@/data/page-content';
 
 const categoryNames: Record<string, string> = {
   'सभी': 'Sabhi', 'शिव परिवार': 'Shiv Parivaar',
-  'विष्णु परिवार': 'Vishnu Parivaar', 'शक्ति': 'Shakti', 'नवग्रह': 'Navagraha'
+  'विष्णु परिवार': 'Vishnu Parivaar', 'शक्ति': 'Shakti', 'नवग्रह': 'Navagraha',
+  'ग्रंथ एवं संत': 'Granth aur Sant', 'अन्य देवता': 'Anya Devta', 'नदी एवं प्रकृति': 'Nadi aur Prakriti'
 };
 
 export function categoryName(category: string) {
@@ -15,7 +16,7 @@ export function contentName(item: Chalisa) {
 }
 
 export function introduction(item: Chalisa) {
-  return chalisaPageContent[item.slug].intro;
+  return chalisaPageContent[item.slug]?.intro ?? 'Aarti ka poora Hindi paath: ' + item.name + '.';
 }
 
 export function prayerText(item: Chalisa) {

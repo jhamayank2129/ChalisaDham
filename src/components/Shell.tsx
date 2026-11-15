@@ -8,15 +8,16 @@ export function Header() {
     <Link href="/" className="brand">
 <span className="brand-icon">❋</span>
 <span>Dev<span className="saffron">Paath</span>
-<small>Har din, thodi shraddha.</small>
+<small>Chalisa aur Aarti</small>
 </span>
 </Link>
     <nav id="main-nav" className={open ? 'open' : ''} aria-label="Main navigation">
       {[
-            ['/#library', "Chalisa Collection"],
+            ['/#library', "Chalisa"],
+            ['/aarti/', "Aarti"],
             ['/#categories', "Devi-Devta"],
             ['/#bookmarks', "\u2661 Mera Collection"],
-            ['/#about', "Hamare Baare Mein \u2197"]
+            ['/#about', "DevPaath ke baare mein"]
         ].map(([href, label]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
     </nav>
     <div className="nav-actions">
@@ -31,25 +32,26 @@ export function Footer() {
 <div className="wrap footer-grid">
 <div>
     <Link href="/" className="brand">❋ DevPaath</Link>
-    <p>Parampara se judein, apne andaaz mein.<br />Roz ki bhakti ke liye ek shaant jagah.</p>
+    <p>Ghar ki puja aur roz ke paath ke liye<br />Chalisa aur Aarti ka sangrah.</p>
   </div>
 <div>
-<h2>Aur Jaanein</h2>
+<h2>Yahan padhein</h2>
 <p>
 <Link href="/#library">Chalisa Collection</Link>
 </p>
+<p><Link href="/aarti/">Aarti Collection</Link></p>
 <p>
 <Link href="/#bookmarks">Mera Collection</Link>
 </p>
 </div>
     <div>
-<h2>Shraddha Se Banaya</h2>
-<p>Bhakti ke paath ko padhna aasan banana hamara maksad hai. Har paath publish karne se pehle bharosemand sources se check kiya jaata hai.</p>
+<h2>Paath ke baare mein</h2>
+<p>Paath ke shabd aur kram chune hue srot ke mutabik rakhe gaye hain. Alag pustakon aur paramparaon mein kuchh antar mil sakta hai.</p>
 </div>
   </div>
 <div className="wrap footer-bottom">
 <span>© {new Date().getFullYear()} DevPaath</span>
-<span>Parampara se juda. Aaj ke liye bana. ✦</span>
+<span>Chalisa aur Aarti ka Hindi paath</span>
 </div>
 </footer>;
 }

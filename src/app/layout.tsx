@@ -10,6 +10,7 @@ import './reading.css';
 import './devotional.css';
 import SiteMotion from '@/components/SiteMotion';
 import './interface.css';
+import './aarti.css';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: homeContent.title, template: '%s | DevPaath' },

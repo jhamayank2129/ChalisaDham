@@ -1,0 +1,278 @@
+{
+  "jay-ganesh-aarti": {
+    "blocks": 7,
+    "sha256": "755d7c9838d0ac31f2324eec11c3baded2e42491abc30e2dbfaa390510989ebd"
+  },
+  "gajavadan-vinayaka-aarti": {
+    "blocks": 8,
+    "sha256": "3937425c32adc1c289679e8eb996d2b16320a73be359f66c44dd7fc2d73305a4"
+  },
+  "ganapati-seva-aarti": {
+    "blocks": 20,
+    "sha256": "db5679271ff1d27e013780a902a7e75868748d6b304a1c62e46ef4bbe8c56a48"
+  },
+  "shree-hanuman-aarti": {
+    "blocks": 6,
+    "sha256": "c54497ace1e9699b7a54a8b4eb1c0772b0ca3dec4e6caf737fe0ab71e967e0f1"
+  },
+  "shri-pavanasuta-hanuman-aarti": {
+    "blocks": 5,
+    "sha256": "39e02ba5a017746fb4e49c241ddba155d1efbdae3f48b740a7c3e6a4425a9931"
+  },
+  "kunj-bihari-aarti": {
+    "blocks": 10,
+    "sha256": "6f16bec0c03b78cde5c3f818abc95fd624fbf6f47c9386cc0677bfab06b6a6a4"
+  },
+  "shri-gopala-aarti": {
+    "blocks": 10,
+    "sha256": "c1769b57835bc7f96f4197abb291e21fab81963b61ab855e46ab4157bda26e77"
+  },
+  "lord-natavara-aarti": {
+    "blocks": 12,
+    "sha256": "1d2634e74318759251d966afb125caf463e7916d52a14d460447cd3d8e769893"
+  },
+  "shri-krishna-kanhaiya-aarti": {
+    "blocks": 10,
+    "sha256": "497bcc9d65872fdb8b75ff22cf555828d5adf8e243fddc9a1dbc024fc26e2036"
+  },
+  "lord-giridhari-aarti": {
+    "blocks": 20,
+    "sha256": "5e65c8acb0c0a944f2738e59387fe965177241943d9756b0a3e17e3ef641ccbc"
+  },
+  "shri-yashodalala-aarti": {
+    "blocks": 4,
+    "sha256": "01f4b7cd39a870d73b28b46d59a2d568ce68501ada349e32a46a96450417d5b5"
+  },
+  "shri-raghuvar-aarti": {
+    "blocks": 8,
+    "sha256": "4806ac8737bf948240d2782493c14227cb84067e53a701b6888cebaf965abff2"
+  },
+  "shri-rama-raghuvira-aarti": {
+    "blocks": 12,
+    "sha256": "23e92ed632391bdcbc8870f3e5a3f88796c7c83e9ea50a2db740af7f276abacf"
+  },
+  "shri-sitarama-aarti": {
+    "blocks": 8,
+    "sha256": "a2a7cbda3ab568c0cb4989ddb51d325290b383a488ec70d809f805a41659451d"
+  },
+  "shri-janakinatha-aarti": {
+    "blocks": 14,
+    "sha256": "61668f2a88816b95a2794845fada8cfe5278ed3e6f63b7841ea58439ae5cf34a"
+  },
+  "shri-rama-raghupati-aarti": {
+    "blocks": 9,
+    "sha256": "eb6e3ea9a28304e613f93c7cc05650afb04f48dfe54c2c2f51d3f717448a62c1"
+  },
+  "shiva-aarti": {
+    "blocks": 24,
+    "sha256": "2cde5f2e664edf57542a7597ff746da8619f2a3ff2318372089abf6e437c9680"
+  },
+  "mahadev-aarti": {
+    "blocks": 22,
+    "sha256": "9e5301f5cca51db46796495671d1f4e5d1c746d50b568d72e8301cb1c10a5922"
+  },
+  "lord-shankara-aarti": {
+    "blocks": 16,
+    "sha256": "52424689ff4a7e4033e83023612e97d5ae69f9aac9f425d2714a066e4e5e694a"
+  },
+  "lord-gangadhara-aarti": {
+    "blocks": 18,
+    "sha256": "a01e030c17a6f04ce1066ac1884127ef242eecab6a430d26389aa2104817b80b"
+  },
+  "lord-kailasavasi-aarti": {
+    "blocks": 10,
+    "sha256": "017aeb7a7c63c927f84d87324a7103c68a9c15377c8d8ba2a6a87c39a62b0206"
+  },
+  "jai-jagdish-aarti": {
+    "blocks": 18,
+    "sha256": "3260837aa9c2c3cc9b39523097be7ff12e69e272d5e24ec7b9276c9d9e4f428d"
+  },
+  "shri-lakshminarayana-aarti": {
+    "blocks": 16,
+    "sha256": "a54cba706121001eddb1731a4d61d07cd8e3e590415eb752ee307b5a2964e58b"
+  },
+  "lord-badarinatha-aarti": {
+    "blocks": 12,
+    "sha256": "70df194388629106c16c41355ad95f04ab88ba91258b49e1626380d85b6e51ba"
+  },
+  "shree-satyanarayan-aarti": {
+    "blocks": 18,
+    "sha256": "28f6e8926f2bed571a6e89b6b931eb115b28b398e690b0eed7a2ce2abaac382a"
+  },
+  "lord-purushottam-aarti": {
+    "blocks": 16,
+    "sha256": "d3187892faf4aab546e7b587e0acc3fab4d32549df126e0d69d8e1a3a69a2630"
+  },
+  "shree-ramayan-aarti": {
+    "blocks": 8,
+    "sha256": "a18dc3fa4cd621c65a92e0848a9620ae5db46b6759df740e9512c170b7976cc2"
+  },
+  "surya-deva-aarti": {
+    "blocks": 14,
+    "sha256": "cfe8ca1def4d679ea43d6ce6081d9dc29742ca85f09c4a1a437a703c91df8584"
+  },
+  "shri-shanidev-aarti": {
+    "blocks": 10,
+    "sha256": "5cd2cb20db337c7b12e012349a0c6e71af300f70235b924e0323903997ff259b"
+  },
+  "om-jai-narsingh-hare": {
+    "blocks": 8,
+    "sha256": "3748e40b818616d4a14eb53cd1949a9aae2d4ff848bd84c73892b0a528ae0a7d"
+  },
+  "aarti-kijai-narsingh-kunwarki": {
+    "blocks": 4,
+    "sha256": "e650d14e7c5fc55a9406b8f48dc162f0031e0057f1ff8714b3214d6ae5367d19"
+  },
+  "shri-govardhan-aarti": {
+    "blocks": 6,
+    "sha256": "cc3bef45786991c9664d9e57f4649782069900478a5947872b2894c86df94497"
+  },
+  "lord-chitragupta-aarti": {
+    "blocks": 22,
+    "sha256": "588d394c4284fd2bf99aee21dfc65c7a2f98ffd1bf996e3be3570e1ec8744e9a"
+  },
+  "lord-dhanvantari-aarti": {
+    "blocks": 14,
+    "sha256": "0f9ed5a9b8990b557631002b1b377b2380d1dbb99ffeb29fe6bafe762f566e4a"
+  },
+  "shri-vishwakarma-aarti": {
+    "blocks": 8,
+    "sha256": "814363af7ef1f1639606c42eeb121b1c876631173f8a8eb6a7de7ba019f6c998"
+  },
+  "shri-bhairava-aarti": {
+    "blocks": 16,
+    "sha256": "d3a7f1bdaa35da2054517f6e756c10ffedced75383e2f18c06887c43a3dcc99b"
+  },
+  "batuka-bhairava-aarti": {
+    "blocks": 14,
+    "sha256": "9fe1402cb69d661890c99264a07d93cbf862e5f31126723a95af7e1e5aed45b0"
+  },
+  "shri-giriraj-aarti": {
+    "blocks": 16,
+    "sha256": "e9362c46d5a4314af6afc5285ce857af33f27df590aae1d0f98cf274af065cdd"
+  },
+  "ambe-mata-aarti": {
+    "blocks": 26,
+    "sha256": "3bb427d0835a957c538a89ccf93737ae59d14e8edf1114e5e7c100f3b661ec37"
+  },
+  "lakshmi-mata-aarti": {
+    "blocks": 16,
+    "sha256": "5f04e79dce23851bc91cc7489af0d45c76db5e080daee72e516b476523ec85e0"
+  },
+  "santoshi-mata-aarti": {
+    "blocks": 24,
+    "sha256": "12b876fef89039f6a6707027c5d6fe4115198ef65a8b75ba97608d05669e0408"
+  },
+  "saraswati-mata-aarti": {
+    "blocks": 16,
+    "sha256": "9bf1e0999b7a7e9970e47de77f7b75ab7c8c573f76f9dc8e97d9bb25c06b7cea"
+  },
+  "vaishno-mata-aarti": {
+    "blocks": 8,
+    "sha256": "46f377c315ced6613949c38e204cf7f992ad02d327b4716371fa19199df2a6b3"
+  },
+  "ganga-mata-aarti": {
+    "blocks": 10,
+    "sha256": "eac08e96b564af54a48e41dcef596b2b2168c5d21163892faa9b0fcb3ee8fbe8"
+  },
+  "ganga-bhagiratha-nandini-aarti": {
+    "blocks": 12,
+    "sha256": "abf6f38611880f153613bb36263dc4199478fcd461e98884b907b8144ff27c6d"
+  },
+  "ahoi-mata-aarti": {
+    "blocks": 16,
+    "sha256": "ef24d444afb13bd49e8a071f9e1c759a27dc67297867f4a0f0868eda30cac6f1"
+  },
+  "ekadashi-aarti": {
+    "blocks": 30,
+    "sha256": "158bbaaa0b8adc10e32b8a9b4907a9f8bb324e50b0d8959e3fe0d6106aba6b44"
+  },
+  "parvati-mata-aarti": {
+    "blocks": 16,
+    "sha256": "8aa6fa6f6047de1ec3532bc114d1c7fdd527c0fd4b31e404488f4e21cde592b6"
+  },
+  "lalita-mata-aarti": {
+    "blocks": 10,
+    "sha256": "817a3d08cdba6503ca07b42dbb27cc9fbc79112c92f990099c8ea80966c1285d"
+  },
+  "tulasi-mata-aarti": {
+    "blocks": 10,
+    "sha256": "0c4286a8a78bfe312eaa591870de40cb5799f0bdd8bebb2787221bf5132fe592"
+  },
+  "gayatri-mata-aarti": {
+    "blocks": 22,
+    "sha256": "3e707c98fa5b03903d7c09a61ef762697d3130bb1cc60baf8a5a274ecbb2c36e"
+  },
+  "gayatri-mata-aarti-2": {
+    "blocks": 12,
+    "sha256": "76ec1f3dae473d4a5ca1fa4fd0b7da20017395cebf3eb62b175a610cbc12ff72"
+  },
+  "shitala-mata-aarti": {
+    "blocks": 22,
+    "sha256": "7bfe5fd093aff0d319949e151c5bec804d2817c8a63a8e06535c957d6617e606"
+  },
+  "gau-mata-aarti": {
+    "blocks": 12,
+    "sha256": "4a7518519987ffa216fe37e6ecb75d5b03893aaa75b9f50e00d61a334a5d1d46"
+  },
+  "vindhyeshwari-mata-aarti": {
+    "blocks": 8,
+    "sha256": "6e5bc8a52a6d99de07175ba7a170b5598229ba05a9c2880b15575dad4a209afb"
+  },
+  "mahakali-mata-aarti": {
+    "blocks": 26,
+    "sha256": "63a209a7491cb22663f548c22d7e57860fa2368e448bd641b8e53613b10159a1"
+  },
+  "shri-radha-aarti": {
+    "blocks": 8,
+    "sha256": "c57f8e01b680e15352e44be354313d870f28b8fe1330540865798d5877c957d8"
+  },
+  "devi-radhika-aarti": {
+    "blocks": 8,
+    "sha256": "412362431f7237cfbb2429bd410850f135e53d83f2116c759dd3e580f377d565"
+  },
+  "annapurna-mata-aarti": {
+    "blocks": 6,
+    "sha256": "72d7cae6c3d9081aed57189eaae724e69083ac5d734d96004eb8341ea7b61c51"
+  },
+  "bagalamukhi-mata-aarti": {
+    "blocks": 11,
+    "sha256": "c0a49a3d5d54646751cc686485106155b65fd1424f9e582cb951055b8790db1a"
+  },
+  "narmada-mata-aarti": {
+    "blocks": 14,
+    "sha256": "a6324474d00343f6ca740675200afc48cadd10c9cbc35c307b34ea1ab9f8ab71"
+  },
+  "shakambhari-mata-aarti": {
+    "blocks": 8,
+    "sha256": "374afe75eb6bf33f495873dbd5c8c6c97137aff2ace2dcfaa3e51af62e13a9d5"
+  },
+  "janaki-mata-aarti": {
+    "blocks": 8,
+    "sha256": "d2f71d4c9db5efe2d7343926a6a4569d1fad6abb98600ff3384a2eab34723e2c"
+  },
+  "sita-mata-aarti": {
+    "blocks": 8,
+    "sha256": "d1130ce8fd08b1a833a015ce17b9f807ef190282edfa85947a8a389c038a4a77"
+  },
+  "yamuna-mata-aarti": {
+    "blocks": 14,
+    "sha256": "0629a6fac3e526f4f1dea94f3d61e97a5a8ba811665547b29642fd90ccf8bc3b"
+  },
+  "shri-ramdev-aarti": {
+    "blocks": 10,
+    "sha256": "a91c58c3bb7120afdddf6c69a49d9a8f0242855c905e55dd6141dd8762451c87"
+  },
+  "shri-ravidas-aarti": {
+    "blocks": 4,
+    "sha256": "a9c1cdfa64bfb00ffa0721a33f3d1f4a0bc5cd962603404ecfde7b3a4d3fdadd"
+  },
+  "shri-gorakha-aarti": {
+    "blocks": 9,
+    "sha256": "dda9498b11cd71a16cbcf70326fbbd809211003578330062ed4dffc13faabc1b"
+  },
+  "bhagavad-gita-aarti": {
+    "blocks": 16,
+    "sha256": "c4b908a13a50c06bf8c8a35f94b44411ff44778c2d07b198dbc2ea125e454b98"
+  }
+}

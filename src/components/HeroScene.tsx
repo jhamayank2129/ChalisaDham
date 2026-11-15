@@ -20,14 +20,14 @@ export default function HeroScene() {
     <Link href="/chalisa/hanuman-chalisa/" className="scene-card scene-center" aria-label="Hanuman Chalisa kholein">
 <Image src="/images/hanuman.webp" alt="Hanuman ji" width={420} height={500} priority sizes="(max-width: 700px) 210px, 260px"/>
 <span>
-<small>Apne liye ek pal</small>Hanuman Chalisa <b>↗</b>
+<small>Jai Bajrang Bali</small>Hanuman Chalisa <b>↗</b>
 </span>
 </Link>
     <div className="scene-note">
 <span>✺</span>
-<div>Mann mein shraddha.<small>Sukoon ke thoda aur kareeb.</small>
+<div>Jai Shri Ram<small>Jai Bajrang Bali</small>
 </div>
 </div>
-    <p className="scene-caption">Parampara ki bhakti. Ek naya andaaz.</p>
+    <p className="scene-caption">Chalisa aur Aarti ka Hindi paath</p>
   </div>;
 }
